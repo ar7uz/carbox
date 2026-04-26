@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CARBOX — Tashkent's premier auto technical center. European-quality diagnostics, body repair, electrics & tuning. Open 7 days. Quality guarantee on all work.">
+<title>CARBOX · Auto Technical Center · Tashkent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --black:      #0A0A0A;
+    --black-2:    #111111;
+    --black-3:    #1A1A1A;
+    --black-4:    #222222;
+    --orange:     #F07800;
+    --orange-hot: #FF8C00;
+    --orange-dim: rgba(240,120,0,0.15);
+    --orange-line:rgba(240,120,0,0.3);
+    --white:      #F4F4F0;
+    --grey:       #888880;
+    --grey-dim:   rgba(244,244,240,0.15);
+    --border:     rgba(244,244,240,0.08);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family: 'Space Mono', monospace;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCANLINE TEXTURE ── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.03) 0px,
+      rgba(0,0,0,0.03) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.97);
+    border-bottom-color: var(--orange-line);
+  }
+
+  .nav-logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-bracket { color: var(--orange); }
+
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  .btn-call {
+    font-family: 'Barlow Condensed', sans-serif;
+    padding: 10px 22px;
+    background: var(--orange);
+    color: var(--black);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s;
+  }
+  .btn-call:hover { background: var(--orange-hot); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  /* Racing stripe bg */
+  .hero-stripes {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(105deg,
+        transparent 0%,
+        transparent 45%,
+        rgba(240,120,0,0.04) 45%,
+        rgba(240,120,0,0.04) 48%,
+        transparent 48%,
+        transparent 52%,
+        rgba(240,120,0,0.03) 52%,
+        rgba(240,120,0,0.03) 55%,
+        transparent 55%
+      );
+  }
+
+  /* Big number watermark */
+  .hero-watermark {
+    position: absolute;
+    right: -40px; bottom: -60px;
+    font-family: 'Anton', sans-serif;
+    font-size: 38vw;
+    line-height: 0.85;
+    color: rgba(244,244,240,0.02);
+    letter-spacing: -0.05em;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* Orange corner accent */
+  .hero-corner {
+    position: absolute; top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 220px 220px 0;
+    border-color: transparent var(--orange) transparent transparent;
+    opacity: 0.12;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    padding: 0 80px 80px;
+    max-width: 1000px;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.3s forwards;
+  }
+  .hero-tag::before {
+    content: '//';
+    opacity: 0.5;
+  }
+
+  h1.hero-h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(4.5rem, 11vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+  h1.hero-h1 .line-orange { color: var(--orange); }
+  h1.hero-h1 .line-outline {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-row {
+    display: flex; align-items: flex-end; gap: 60px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.7s forwards;
+  }
+
+  .hero-desc {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--grey);
+    max-width: 360px;
+    border-left: 2px solid var(--orange);
+    padding-left: 20px;
+  }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 40px;
+    background: var(--orange);
+    color: var(--black);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.2s;
+    box-shadow: 4px 4px 0 rgba(240,120,0,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--orange-hot);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(240,120,0,0.4);
+  }
+
+  .btn-ghost {
+    font-family: 'Barlow Condensed', sans-serif;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 17px 32px;
+    border: 2px solid var(--grey-dim);
+    color: var(--grey);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--orange-line); color: var(--orange); }
+
+  .hero-stats-row {
+    position: absolute; bottom: 0; right: 0;
+    display: flex;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    z-index: 3;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.9s forwards;
+  }
+  .h-stat {
+    padding: 24px 36px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .h-stat-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.2rem;
+    color: var(--orange);
+    line-height: 1;
+    display: block;
+  }
+  .h-stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 4px;
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner { padding: 0 24px 140px; }
+    .hero-stats-row { position: relative; width: 100%; border-left: none; }
+    .h-stat { flex: 1; padding: 18px 12px; }
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--orange);
+    overflow: hidden;
+    padding: 12px 0;
+    border-top: 3px solid var(--black);
+    border-bottom: 3px solid var(--black);
+  }
+  .ticker-track {
+    display: flex; gap: 0;
+    animation: ticker 20s linear infinite;
+    width: max-content;
+  }
+  .ticker-item {
+    font-family: 'Anton', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    color: var(--black);
+    padding: 0 40px;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .ticker-item::after {
+    content: '◆';
+    font-size: 0.5rem;
+    opacity: 0.5;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION UTILS ── */
+  .s-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .s-tag::before { content: '//'; opacity: 0.5; }
+
+  h2.s-h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+    color: var(--white);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--black-2);
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .about-body {
+    font-size: 0.8rem;
+    line-height: 2;
+    color: var(--grey);
+    margin-top: 24px;
+  }
+  .about-body strong { color: var(--white); }
+
+  .about-list {
+    list-style: none;
+    margin-top: 28px;
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--border);
+  }
+  .about-list li {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--grey);
+    transition: background 0.2s, color 0.2s;
+  }
+  .about-list li:last-child { border-bottom: none; }
+  .about-list li:hover { background: var(--black-3); color: var(--white); }
+  .about-list li::before {
+    content: '→';
+    color: var(--orange);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .about-right {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .fact-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+  }
+  .fact-row:last-child { border-bottom: 1px solid var(--border); }
+
+  .fact-box {
+    padding: 28px 24px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .fact-box:hover { background: var(--black-3); }
+  .fact-box:last-child { border-right: none; }
+  .fact-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.8rem;
+    color: var(--orange);
+    line-height: 1;
+    display: block;
+  }
+  .fact-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .about-badge {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border: 1px solid var(--orange-line);
+    background: var(--orange-dim);
+    font-size: 0.72rem;
+    color: var(--orange);
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  @media (max-width: 900px) {
+    #about { grid-template-columns: 1fr; padding: 70px 24px; gap: 48px; }
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--black);
+    padding: 100px 80px;
+    border-top: 1px solid var(--border);
+  }
+
+  .services-top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px; flex-wrap: wrap; gap: 24px;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .svc-card {
+    padding: 40px 32px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    transition: background 0.25s;
+    overflow: hidden;
+  }
+  .svc-card:nth-child(3n) { border-right: none; }
+  .svc-card:nth-child(n+4) { border-bottom: none; }
+  .svc-card:hover { background: var(--black-3); }
+
+  /* Orange top bar on hover */
+  .svc-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .svc-card:hover::before { transform: scaleX(1); }
+
+  .svc-number {
+    font-family: 'Anton', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(244,244,240,0.04);
+    line-height: 1;
+    margin-bottom: -10px;
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+
+  .svc-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+
+  .svc-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .svc-desc {
+    font-size: 0.72rem;
+    line-height: 1.85;
+    color: var(--grey);
+    margin-bottom: 20px;
+  }
+
+  .svc-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .svc-list li {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: rgba(244,244,240,0.45);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .svc-list li:last-child { border-bottom: none; }
+  .svc-list li span { color: var(--orange); font-size: 0.6rem; }
+
+  @media (max-width: 900px) {
+    .service-grid { grid-template-columns: 1fr; }
+    .svc-card { border-right: none; }
+    .svc-card:nth-child(n) { border-bottom: 1px solid var(--border); }
+    .svc-card:last-child { border-bottom: none; }
+    #services { padding: 70px 24px; }
+  }
+
+  /* ── WHY US ── */
+  #why {
+    background: var(--orange);
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-watermark {
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Anton', sans-serif;
+    font-size: 28vw;
+    color: rgba(0,0,0,0.07);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  #why .s-tag { color: rgba(0,0,0,0.5); }
+  #why .s-tag::before { opacity: 0.3; }
+  #why .s-h2 { color: var(--black); margin-bottom: 56px; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 2px solid rgba(0,0,0,0.12);
+    position: relative; z-index: 1;
+  }
+
+  .why-box {
+    padding: 32px 28px;
+    border-right: 2px solid rgba(0,0,0,0.12);
+    transition: background 0.2s;
+  }
+  .why-box:last-child { border-right: none; }
+  .why-box:hover { background: rgba(0,0,0,0.06); }
+
+  .why-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 16px;
+    filter: grayscale(0);
+  }
+
+  .why-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+
+  .why-desc {
+    font-size: 0.7rem;
+    line-height: 1.8;
+    color: rgba(0,0,0,0.65);
+  }
+
+  @media (max-width: 900px) {
+    #why { padding: 70px 24px; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .why-box:nth-child(2n) { border-right: none; }
+    .why-box { border-bottom: 2px solid rgba(0,0,0,0.12); }
+    .why-box:last-child { border-bottom: none; }
+  }
+  @media (max-width: 560px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .why-box { border-right: none; }
+  }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    background: var(--black-2);
+    padding: 100px 80px;
+    border-top: 1px solid var(--border);
+  }
+
+  .reviews-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-bottom: 64px;
+  }
+
+  .big-rating {
+    font-family: 'Anton', sans-serif;
+    font-size: 9rem;
+    line-height: 0.9;
+    color: var(--orange);
+    display: block;
+  }
+  .rating-sub {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 12px;
+    display: block;
+  }
+
+  .platform-list {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  .p-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .p-row:last-child { border-bottom: none; }
+  .p-row:hover { background: var(--black-3); }
+  .p-name { font-size: 0.75rem; color: var(--grey); }
+  .p-score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: 0.06em;
+  }
+
+  .review-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; border: 1px solid var(--border);
+  }
+
+  .r-card {
+    padding: 32px 28px;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .r-card:last-child { border-right: none; }
+  .r-card:hover { background: var(--black-3); }
+
+  .r-stars {
+    display: flex; gap: 3px; margin-bottom: 16px;
+  }
+  .r-star { color: var(--orange); font-size: 0.9rem; }
+
+  .r-text {
+    font-size: 0.72rem;
+    line-height: 1.9;
+    color: var(--grey);
+    margin-bottom: 18px;
+  }
+
+  .r-author {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .r-source {
+    font-size: 0.62rem;
+    color: var(--orange);
+    margin-top: 3px;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 900px) {
+    #reviews { padding: 70px 24px; }
+    .reviews-header { grid-template-columns: 1fr; gap: 40px; }
+    .review-cards { grid-template-columns: 1fr; }
+    .r-card { border-right: none; border-bottom: 1px solid var(--border); }
+    .r-card:last-child { border-bottom: none; }
+  }
+
+  /* ── PROCESS ── */
+  #process {
+    background: var(--black);
+    padding: 100px 80px;
+    border-top: 1px solid var(--border);
+  }
+
+  .process-header { margin-bottom: 56px; }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; border: 1px solid var(--border);
+    position: relative;
+  }
+
+  /* connecting line */
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 48px; left: 12.5%; right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--orange-line), var(--orange-line), var(--orange-line), transparent);
+  }
+
+  .p-step {
+    padding: 40px 28px;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+    position: relative;
+  }
+  .p-step:last-child { border-right: none; }
+  .p-step:hover { background: var(--black-2); }
+
+  .p-step-num {
+    width: 56px; height: 56px;
+    border: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.2rem;
+    color: var(--orange);
+    margin-bottom: 24px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    background: var(--black);
+    position: relative; z-index: 1;
+  }
+
+  .p-step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .p-step-desc {
+    font-size: 0.68rem;
+    line-height: 1.85;
+    color: var(--grey);
+  }
+
+  @media (max-width: 768px) {
+    #process { padding: 70px 24px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .p-step:nth-child(2n) { border-right: none; }
+    .p-step { border-bottom: 1px solid var(--border); }
+    .p-step:nth-last-child(-n+2) { border-bottom: none; }
+  }
+
+  /* ── LOCATION ── */
+  #location {
+    background: var(--black-2);
+    padding: 100px 80px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .hours-block {
+    border: 1px solid var(--border);
+    margin-top: 28px;
+  }
+  .h-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.73rem;
+    transition: background 0.2s;
+  }
+  .h-row:last-child { border-bottom: none; }
+  .h-row:hover { background: var(--black-3); }
+  .h-day { color: var(--grey); }
+  .h-time { color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; }
+  .h-time.open { color: var(--orange); }
+
+  .contact-block {
+    margin-top: 28px;
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--border);
+  }
+  .c-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .c-row:last-child { border-bottom: none; }
+  .c-row:hover { background: var(--black-3); }
+  .c-icon {
+    width: 36px; height: 36px;
+    background: var(--orange-dim);
+    border: 1px solid var(--orange-line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+  .c-text { font-size: 0.73rem; color: var(--grey); }
+  .c-text a { color: var(--white); text-decoration: none; transition: color 0.2s; }
+  .c-text a:hover { color: var(--orange); }
+
+  .map-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    padding: 14px 28px;
+    border: 2px solid var(--orange-line);
+    color: var(--orange);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+  .map-btn:hover { background: var(--orange-dim); }
+
+  .loc-right {
+    background: var(--black-3);
+    border: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .loc-right::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+  }
+
+  .loc-right h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+
+  .loc-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .loc-features li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.72rem;
+    color: var(--grey);
+    transition: background 0.2s, color 0.2s;
+  }
+  .loc-features li:last-child { border-bottom: none; }
+  .loc-features li:hover { background: var(--black-4); color: var(--white); }
+  .loc-features li::before { content: '✓'; color: var(--orange); font-weight: 700; }
+
+  .payment-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .pay-chip {
+    font-family: 'Barlow Condensed', sans-serif;
+    padding: 6px 14px;
+    border: 1px solid var(--orange-line);
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+
+  @media (max-width: 900px) {
+    #location { grid-template-columns: 1fr; padding: 70px 24px; gap: 48px; }
+  }
+
+  /* ── FINAL CTA ── */
+  #cta-final {
+    background: var(--black);
+    border-top: 3px solid var(--orange);
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  #cta-final h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    letter-spacing: 0.01em;
+    line-height: 0.92;
+    color: var(--white);
+  }
+  #cta-final h2 span { color: var(--orange); }
+
+  .cta-right p {
+    font-size: 0.75rem;
+    line-height: 2;
+    color: var(--grey);
+    margin-bottom: 32px;
+    border-left: 2px solid var(--orange);
+    padding-left: 18px;
+  }
+
+  .cta-buttons { display: flex; flex-direction: column; gap: 12px; }
+
+  @media (max-width: 768px) {
+    #cta-final { grid-template-columns: 1fr; padding: 70px 24px; gap: 40px; }
+    .cta-buttons { flex-direction: row; flex-wrap: wrap; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black-2);
+    border-top: 1px solid var(--border);
+    padding: 64px 80px 40px;
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 64px; margin-bottom: 48px;
+  }
+
+  .f-brand .nav-logo { display: inline-flex; margin-bottom: 16px; font-size: 1.3rem; }
+  .f-brand p { font-size: 0.68rem; line-height: 1.9; color: var(--grey); max-width: 260px; }
+
+  .f-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+  .f-col ul { list-style: none; }
+  .f-col li { margin-bottom: 10px; }
+  .f-col a {
+    font-size: 0.72rem;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .f-col a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.65rem; color: rgba(244,244,240,0.2); }
+
+  @media (max-width: 768px) {
+    footer { padding: 56px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 36px; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .d1 { transition-delay: 0.1s; }
+  .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; }
+  .d4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <span class="logo-bracket">[</span>CARBOX<span class="logo-bracket">]</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#process">Process</a>
+    <a href="#location">Location</a>
+    <a href="tel:+998712000120" class="btn-call">☎ Call Now</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-stripes"></div>
+  <div class="hero-corner"></div>
+  <div class="hero-watermark">CB</div>
+
+  <div class="hero-inner">
+    <div class="hero-tag">Tashkent · Yakkasaray · Est. 2010</div>
+    <h1 class="hero-h1">
+      <span class="line-outline">YOUR CAR</span><br>
+      DESERVES<br>
+      <span class="line-orange">THE BEST.</span>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-desc">
+        Tashkent's first innovative auto technical center.<br>
+        European quality · Quality guarantee on every job · Open 7 days · All payment methods.
+      </p>
+      <div class="hero-ctas">
+        <a href="tel:+998712000120" class="btn-primary">
+          ☎ Book Your Slot
+        </a>
+        <a href="#services" class="btn-ghost">
+          Our Services ↓
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats-row">
+    <div class="h-stat">
+      <span class="h-stat-num">4.5</span>
+      <span class="h-stat-label">2GIS Rating</span>
+    </div>
+    <div class="h-stat">
+      <span class="h-stat-num">100+</span>
+      <span class="h-stat-label">Reviews</span>
+    </div>
+    <div class="h-stat">
+      <span class="h-stat-num">7</span>
+      <span class="h-stat-label">Days a Week</span>
+    </div>
+    <div class="h-stat">
+      <span class="h-stat-num">✓</span>
+      <span class="h-stat-label">Guaranteed Work</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item">ENGINE DIAGNOSTICS</div>
+    <div class="ticker-item">BODY REPAIR</div>
+    <div class="ticker-item">AUTO ELECTRICS</div>
+    <div class="ticker-item">SUSPENSION & CHASSIS</div>
+    <div class="ticker-item">TUNING & UPGRADES</div>
+    <div class="ticker-item">PAINT & POLISH</div>
+    <div class="ticker-item">OIL CHANGE</div>
+    <div class="ticker-item">QUALITY GUARANTEED</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item">ENGINE DIAGNOSTICS</div>
+    <div class="ticker-item">BODY REPAIR</div>
+    <div class="ticker-item">AUTO ELECTRICS</div>
+    <div class="ticker-item">SUSPENSION & CHASSIS</div>
+    <div class="ticker-item">TUNING & UPGRADES</div>
+    <div class="ticker-item">PAINT & POLISH</div>
+    <div class="ticker-item">OIL CHANGE</div>
+    <div class="ticker-item">QUALITY GUARANTEED</div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="reveal">
+    <div class="s-tag">// About CARBOX</div>
+    <h2 class="s-h2">FIRST.<br>INNOVATIVE.<br>TASHKENT.</h2>
+    <p class="about-body">
+      <strong>CARBOX</strong> is the first and only innovative auto technical center in Tashkent. Since 2010, we've delivered <strong>European-quality auto care</strong> — with strict quality control, precise deadlines, and a guarantee certificate issued on every completed job.
+    </p>
+    <p class="about-body" style="margin-top: 12px;">
+      Unlike other shops in Tashkent, we don't guess — we diagnose. Every vehicle goes through a documented intake process: your requests are recorded, faults identified, and timelines agreed before a single wrench turns.
+    </p>
+    <ul class="about-list">
+      <li>Quality guarantee + certificate issued on all work</li>
+      <li>Only certified, highly qualified mechanics on staff</li>
+      <li>European-standard equipment — latest models</li>
+      <li>Works with corporate clients (bank transfer accepted)</li>
+      <li>Any payment method: cash, card, transfer</li>
+      <li>Precise deadlines — always on time</li>
+    </ul>
+  </div>
+
+  <div class="about-right reveal d2">
+    <div class="fact-row">
+      <div class="fact-box">
+        <span class="fact-num">15+</span>
+        <span class="fact-label">Years in Tashkent</span>
+      </div>
+      <div class="fact-box">
+        <span class="fact-num">4.5</span>
+        <span class="fact-label">Avg. Rating (2GIS)</span>
+      </div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-box">
+        <span class="fact-num">7</span>
+        <span class="fact-label">Days Open / Week</span>
+      </div>
+      <div class="fact-box">
+        <span class="fact-num">100%</span>
+        <span class="fact-label">Work Guaranteed</span>
+      </div>
+    </div>
+    <div class="about-badge">
+      ◆ EUROPEAN QUALITY STANDARD — Quality control certificate issued on every completed service. No exceptions.
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="services-top">
+    <div class="reveal">
+      <div class="s-tag">// What We Fix</div>
+      <h2 class="s-h2">FULL-RANGE<br>AUTO CARE.</h2>
+    </div>
+    <a href="tel:+998712000120" class="btn-primary reveal d2">
+      ☎ Book a Slot
+    </a>
+  </div>
+
+  <div class="service-grid reveal">
+    <div class="svc-card">
+      <div class="svc-number">01</div>
+      <span class="svc-icon">⚙️</span>
+      <div class="svc-title">Engine Diagnostics & Repair</div>
+      <p class="svc-desc">Full computer diagnostics and mechanical engine repair for all vehicle makes. We identify the fault before we charge you a thing.</p>
+      <ul class="svc-list">
+        <li><span>→</span> Computer (OBD) diagnostics</li>
+        <li><span>→</span> Engine overhaul & rebuild</li>
+        <li><span>→</span> Cooling system repair</li>
+        <li><span>→</span> Fuel system service</li>
+        <li><span>→</span> Oil & filter change</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-number">02</div>
+      <span class="svc-icon">⚡</span>
+      <div class="svc-title">Auto Electrics</div>
+      <p class="svc-desc">Professional diagnostics and repair of all vehicle electrical systems — from sensors and ECUs to full wiring harnesses.</p>
+      <ul class="svc-list">
+        <li><span>→</span> ECU diagnostics & coding</li>
+        <li><span>→</span> Sensor replacement</li>
+        <li><span>→</span> Wiring & fuse repair</li>
+        <li><span>→</span> Battery & alternator service</li>
+        <li><span>→</span> Lighting & accessories install</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-number">03</div>
+      <span class="svc-icon">🔩</span>
+      <div class="svc-title">Suspension & Chassis</div>
+      <p class="svc-desc">Comprehensive repair and maintenance of the running gear — from shock absorbers to steering racks and wheel alignment.</p>
+      <ul class="svc-list">
+        <li><span>→</span> Shock absorber replacement</li>
+        <li><span>→</span> Steering rack repair</li>
+        <li><span>→</span> Wheel alignment & balancing</li>
+        <li><span>→</span> Brake system service</li>
+        <li><span>→</span> CV joint & driveshaft repair</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-number">04</div>
+      <span class="svc-icon">🎨</span>
+      <div class="svc-title">Body Repair & Paint</div>
+      <p class="svc-desc">Full and partial body restoration — dent removal, painting, polishing and complete panel replacement using factory-matched materials.</p>
+      <ul class="svc-list">
+        <li><span>→</span> Paintless dent removal (PDR)</li>
+        <li><span>→</span> Full & spot painting</li>
+        <li><span>→</span> Machine polishing & detailing</li>
+        <li><span>→</span> Panel replacement</li>
+        <li><span>→</span> Anti-corrosion treatment</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-number">05</div>
+      <span class="svc-icon">🏎️</span>
+      <div class="svc-title">Tuning & Upgrades</div>
+      <p class="svc-desc">From tinted windows to performance upgrades — we install and configure additional equipment of any complexity.</p>
+      <ul class="svc-list">
+        <li><span>→</span> Tinting & wrapping</li>
+        <li><span>→</span> Audio & multimedia install</li>
+        <li><span>→</span> Security system install</li>
+        <li><span>→</span> Performance chip tuning</li>
+        <li><span>→</span> Lift kits & accessories</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-number">06</div>
+      <span class="svc-icon">🛡️</span>
+      <div class="svc-title">Scheduled Maintenance (TO)</div>
+      <p class="svc-desc">Factory-spec maintenance for all vehicle types — keeping warranties valid and vehicles performing at their peak.</p>
+      <ul class="svc-list">
+        <li><span>→</span> Full service (oil, filters, fluids)</li>
+        <li><span>→</span> Timing belt / chain service</li>
+        <li><span>→</span> Air conditioning service</li>
+        <li><span>→</span> Pre-purchase inspection</li>
+        <li><span>→</span> Quality certificate issued</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY CARBOX ── -->
+<section id="why">
+  <div class="why-watermark">WHY</div>
+  <div class="s-tag reveal">// Why Choose Us</div>
+  <h2 class="s-h2 reveal d1" style="color: var(--black); margin-bottom: 56px;">WE DO IT<br>DIFFERENTLY.</h2>
+
+  <div class="why-grid reveal d2">
+    <div class="why-box">
+      <span class="why-icon">📋</span>
+      <div class="why-title">Written Guarantee</div>
+      <p class="why-desc">Every completed job comes with a quality certificate. If something's wrong — we fix it. No arguments, no excuses.</p>
+    </div>
+    <div class="why-box">
+      <span class="why-icon">⏱️</span>
+      <div class="why-title">Precise Deadlines</div>
+      <p class="why-desc">We give you an exact timeline before starting work and stick to it. Your time matters.</p>
+    </div>
+    <div class="why-box">
+      <span class="why-icon">🔬</span>
+      <div class="why-title">Diagnose First</div>
+      <p class="why-desc">We document your issue, diagnose thoroughly, and explain what we found — before any work begins. No surprise bills.</p>
+    </div>
+    <div class="why-box">
+      <span class="why-icon">💳</span>
+      <div class="why-title">Any Payment</div>
+      <p class="why-desc">Cash, card, bank transfer, corporate billing — we work with both individuals and businesses seamlessly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div>
+      <div class="s-tag">// Customer Reviews</div>
+      <span class="big-rating">4.5</span>
+      <span class="rating-sub">Average across verified platforms</span>
+      <div class="platform-list">
+        <div class="p-row">
+          <span class="p-name">2GIS</span>
+          <span class="p-score">★ 4.5 · 34 reviews</span>
+        </div>
+        <div class="p-row">
+          <span class="p-name">Yandex Maps</span>
+          <span class="p-score">★ 4.3 · 62 reviews</span>
+        </div>
+        <div class="p-row">
+          <span class="p-name">avtoremont.uz</span>
+          <span class="p-score">★ Featured listing</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 class="s-h2">WHAT CLIENTS<br>ARE SAYING.</h2>
+    </div>
+  </div>
+
+  <div class="review-cards reveal">
+    <div class="r-card">
+      <div class="r-stars">
+        <span class="r-star">★</span><span class="r-star">★</span>
+        <span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span>
+      </div>
+      <p class="r-text">"Great service and tuning center. Full range of services. Very reasonable prices and quality work. Highly recommend to anyone who needs real European-standard auto care in Tashkent."</p>
+      <div class="r-author">Verified Customer</div>
+      <div class="r-source">Yandex Maps Review</div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-stars">
+        <span class="r-star">★</span><span class="r-star">★</span>
+        <span class="r-star">★</span><span class="r-star">★</span><span class="r-star">★</span>
+      </div>
+      <p class="r-text">"Arrived from Russia in my Kia Soul. Knocking sound appeared before leaving Tashkent. The mechanic quickly identified it was the water pump. Parts were found within an hour. Fast and quality work — respect to the team!"</p>
+      <div class="r-author">Vladimir K. · Russia</div>
+      <div class="r-source">2GIS Review</div>
+    </div>
+
+    <div class="r-card">
+      <div class="r-stars">
+        <span class="r-star">★</span><span class="r-star">★</span>
+        <span class="r-star">★</span><span class="r-star">★</span>
+      </div>
+      <p class="r-text">"Not cheap, but they work with quality. Convenient that they work with corporate entities via bank transfer. Clean facility, professional team. They gave me an exact time and delivered on it."</p>
+      <div class="r-author">Corporate Client</div>
+      <div class="r-source">Yandex Maps Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process">
+  <div class="process-header reveal">
+    <div class="s-tag">// How We Work</div>
+    <h2 class="s-h2">4 STEPS.<br>ZERO SURPRISES.</h2>
+  </div>
+
+  <div class="process-steps reveal d1">
+    <div class="p-step">
+      <div class="p-step-num">01</div>
+      <div class="p-step-title">Book Your Slot</div>
+      <p class="p-step-desc">Call or message on Telegram. We schedule you in — no queuing, no waiting around on arrival.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-step-num">02</div>
+      <div class="p-step-title">Vehicle Intake</div>
+      <p class="p-step-desc">We document your vehicle, record your concerns, and perform a full diagnostic assessment.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-step-num">03</div>
+      <div class="p-step-title">Work & Updates</div>
+      <p class="p-step-desc">Repairs begin with your approval. Exact deadline given upfront. You're kept informed throughout.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-step-num">04</div>
+      <div class="p-step-title">Collect + Certificate</div>
+      <p class="p-step-desc">Pick up your vehicle on time. Receive your quality guarantee certificate. Done.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOCATION ── -->
+<section id="location">
+  <div class="reveal">
+    <div class="s-tag">// Find Us</div>
+    <h2 class="s-h2">OPEN DAILY.<br>CITY CENTRE.</h2>
+
+    <div class="hours-block">
+      <div class="h-row">
+        <span class="h-day">Monday – Sunday</span>
+        <span class="h-time open">09:00 – 19:00</span>
+      </div>
+      <div class="h-row">
+        <span class="h-day">No Lunch Break</span>
+        <span class="h-time">Continuous</span>
+      </div>
+      <div class="h-row">
+        <span class="h-day">Advance Booking</span>
+        <span class="h-time open">Recommended</span>
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <div class="c-row">
+        <div class="c-icon">📞</div>
+        <div class="c-text">
+          <a href="tel:+998712000120">+998 (71) 200-01-20</a><br>
+          Main hotline
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon">✈️</div>
+        <div class="c-text">
+          <a href="https://t.me/+998974033663" target="_blank" rel="noopener">+998 (97) 403-36-63</a><br>
+          Telegram booking
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon">✉️</div>
+        <div class="c-text">
+          <a href="mailto:info@carbox.uz">info@carbox.uz</a><br>
+          Email enquiries
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-icon">📍</div>
+        <div class="c-text">
+          <a href="https://maps.google.com/?q=CARBOX+Tashkent+Beshchinor+2" target="_blank" rel="noopener">
+            Yakkasaray district, Beshchinor St. 2
+          </a><br>
+          Near Italian Embassy, Tashkent centre
+        </div>
+      </div>
+    </div>
+
+    <a href="https://maps.google.com/?q=CARBOX+автосервис+Ташкент+Бешчинор+2" target="_blank" rel="noopener" class="map-btn">
+      ◆ Open in Google Maps
+    </a>
+  </div>
+
+  <div class="loc-right reveal d2">
+    <h3>WHY BOOK<br>WITH US</h3>
+    <ul class="loc-features">
+      <li>Pre-booking by phone or Telegram — arrive at your exact time</li>
+      <li>All vehicle makes and models accepted</li>
+      <li>European-standard equipment — latest models only</li>
+      <li>Written quality guarantee + certificate on every job</li>
+      <li>Strict quality control at every step of repair</li>
+      <li>Open 7 days, no holidays, no lunch break</li>
+      <li>Corporate billing available (bank transfer)</li>
+      <li>Convenient city centre location — easy to find</li>
+      <li>Precise deadline given before work begins</li>
+    </ul>
+    <div style="margin-bottom: 12px; font-size: 0.65rem; color: var(--grey); letter-spacing: 0.12em; text-transform: uppercase;">Accepted Payment Methods</div>
+    <div class="payment-row">
+      <span class="pay-chip">Cash</span>
+      <span class="pay-chip">Card</span>
+      <span class="pay-chip">Bank Transfer</span>
+      <span class="pay-chip">Corporate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section id="cta-final">
+  <h2 class="reveal">
+    YOUR CAR.<br>
+    OUR <span>EXPERTISE.</span><br>
+    LET'S GO.
+  </h2>
+  <div class="cta-right reveal d2">
+    <p>
+      Book your slot today — call or message on Telegram. We'll confirm your time, prepare for your vehicle's arrival, and get the job done right. Quality guaranteed. Every time.
+    </p>
+    <div class="cta-buttons">
+      <a href="tel:+998712000120" class="btn-primary">
+        ☎ +998 (71) 200-01-20
+      </a>
+      <a href="https://t.me/+998974033663" target="_blank" rel="noopener" class="btn-ghost">
+        ✈ Book via Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">[</span>CARBOX<span class="logo-bracket">]</span>
+      </a>
+      <p>Tashkent's first innovative auto technical center. European quality, written guarantee on every job. Open 7 days — Yakkasaray district.</p>
+    </div>
+    <div class="f-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Engine Diagnostics</a></li>
+        <li><a href="#services">Auto Electrics</a></li>
+        <li><a href="#services">Suspension & Chassis</a></li>
+        <li><a href="#services">Body Repair & Paint</a></li>
+        <li><a href="#services">Tuning & Upgrades</a></li>
+        <li><a href="#services">Scheduled Maintenance</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+998712000120">+998 71 200-01-20</a></li>
+        <li><a href="https://t.me/+998974033663" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="mailto:info@carbox.uz">info@carbox.uz</a></li>
+        <li><a href="https://maps.google.com/?q=CARBOX+Tashkent" target="_blank" rel="noopener">Google Maps</a></li>
+        <li><a href="https://www.carbox.uz" target="_blank" rel="noopener">carbox.uz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 CARBOX Auto Technical Center · Tashkent, Uzbekistan · Beshchinor St. 2</p>
+    <p style="color: rgba(240,120,0,0.4); font-size: 0.62rem; letter-spacing: 0.1em;">4.5★ 2GIS · 4.3★ YANDEX · OPEN 7 DAYS</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
